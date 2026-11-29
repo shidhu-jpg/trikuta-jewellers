@@ -106,11 +106,12 @@ input:focus{border-color:var(--gold)}
     </div>
 
     <div class="card">
-      <h2>Diamond Rate</h2>
+      <h2>Diamond &amp; Stone Rate</h2>
       <p class="sub">Price per carat (₹). Leave 0 to show "On request" on the website.</p>
-      <div class="grid2">
+      <div class="grid">
         <div class="field"><label>Natural Diamond</label><input type="number" id="dNat" min="0" step="100"><span class="unit">/ct</span></div>
         <div class="field"><label>Lab-Grown (LGD)</label><input type="number" id="dLgd" min="0" step="100"><span class="unit">/ct</span></div>
+        <div class="field"><label>Colour Stone</label><input type="number" id="dCol" min="0" step="100"><span class="unit">/ct</span></div>
       </div>
     </div>
 
@@ -208,7 +209,7 @@ async function loadRates(){
   $('g22').value=g['22K (916)']??''; $('g20').value=g['20K (833)']??''; $('g18').value=g['18K (750)']??'';
   $('g14').value=g['14K (585)']??''; $('g9').value=g['9K (375)']??'';
   $('s925').value=sv['925 Sterling']??sv['Sterling (925)']??'';
-  $('dNat').value=dm['Natural Diamond']??0; $('dLgd').value=dm['Lab-Grown Diamond (LGD)']??0;
+  $('dNat').value=dm['Natural Diamond']??0; $('dLgd').value=dm['Lab-Grown Diamond (LGD)']??0; $('dCol').value=dm['Colour Stone']??0;
   const m=data.making||{}; $('mg').value=m.gold??12; $('ms').value=m.silver??10; $('md').value=m.diamond??15;
   $('last').textContent=data.updatedAt?new Date(data.updatedAt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'—';
   refreshHints();
@@ -264,13 +265,13 @@ async function save(){
   const gk=['g22','g20','g18','g14','g9'], gv=gk.map(n), sv=n('s925');
   if(gv.some(v=>!v||v<=0)||!sv) return msg($('saveMsg'),'Gold ke saare karat aur 925 silver ka rate bharo (0 se zyada).','err');
   for(let i=1;i<gv.length;i++) if(!(gv[i-1]>gv[i])) return msg($('saveMsg'),'Check karo: 22K > 20K > 18K > 14K > 9K hona chahiye.','err');
-  const dn=Math.max(0,n('dNat')||0), dl=Math.max(0,n('dLgd')||0);
+  const dn=Math.max(0,n('dNat')||0), dl=Math.max(0,n('dLgd')||0), dc=Math.max(0,n('dCol')||0);
   const next={
     updatedAt:new Date().toISOString(),
     gold24:n('g24')||null,
     gold:{'22K (916)':gv[0],'20K (833)':gv[1],'18K (750)':gv[2],'14K (585)':gv[3],'9K (375)':gv[4]},
     silver:{'925 Sterling':sv},
-    diamond:{'Natural Diamond':dn,'Lab-Grown Diamond (LGD)':dl},
+    diamond:{'Natural Diamond':dn,'Lab-Grown Diamond (LGD)':dl,'Colour Stone':dc},
     making:{gold:+$('mg').value||0,silver:+$('ms').value||0,diamond:+$('md').value||0}
   };
   const vals=[0,gv[0],0,sv];

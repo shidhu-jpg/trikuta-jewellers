@@ -177,7 +177,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 
 
 /* materials */
-.materials{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px;margin-top:40px}
+.materials{display:grid;grid-template-columns:1.2fr .8fr 1.3fr;gap:22px;margin-top:40px}
 .mat{background:#fff;border:1px solid var(--line);padding:26px 24px}
 .mat h3{font-size:1.5rem;margin-bottom:4px}
 .mat .sub{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
@@ -200,6 +200,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .team p{color:#4a4037;margin-bottom:12px}
 .team .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 @media(max-width:900px){.team{grid-template-columns:1fr;gap:26px}.team-photo{max-width:300px;margin:0 auto}}
+
+
+/* live chart */
+.live{padding:80px 0;border-top:1px solid var(--line)}
+.chart-box{background:#fff;border:1px solid var(--line);padding:14px;height:460px}
+.chart-box .tradingview-widget-container,.chart-box .tradingview-widget-container__widget{height:100%;width:100%}
+.live .note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:12px}
+.live .pill{display:inline-flex;align-items:center;gap:6px}
+.live .dot{width:8px;height:8px;border-radius:50%;background:#2f9e5b;box-shadow:0 0 0 0 rgba(47,158,91,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,158,91,0)}100%{box-shadow:0 0 0 0 rgba(47,158,91,0)}}
+@media(max-width:900px){.chart-box{height:380px;padding:6px}}
 
 /* calculator */
 .calc{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -333,14 +344,41 @@ footer a:hover{color:var(--gold-2)}
           <div class="chips"><span class="chip dark">925 Silver</span></div>
         </div>
         <div class="mat">
-          <h3>Diamond</h3><div class="sub">Two kinds</div>
+          <h3>Diamond &amp; Stones</h3><div class="sub">3 types · 10 shapes</div>
           <div class="lbl">Type</div>
-          <div class="chips"><span class="chip dark">Natural Diamond</span><span class="chip dark">LGD · Lab-Grown Diamond</span></div>
+          <div class="chips"><span class="chip dark">Natural Diamond</span><span class="chip dark">LGD · Lab-Grown Diamond</span><span class="chip dark">Colour Stone</span></div>
+          <div class="lbl">Shapes</div>
+          <div class="chips"><span class="chip">Round</span><span class="chip">Princess</span><span class="chip">Oval</span><span class="chip">Cushion</span><span class="chip">Emerald</span><span class="chip">Pear</span><span class="chip">Marquise</span><span class="chip">Heart</span><span class="chip">Radiant</span><span class="chip">Asscher</span></div>
         </div>
       </div>
     </div>
   </section>
 
+
+  <section class="live" id="live-gold">
+    <div class="wrap">
+      <div class="head"><div class="eyebrow"><span class="pill"><span class="dot"></span>Live</span></div><h2>Live gold price</h2><p>International 24K gold price per gram in Indian Rupees, updating live.</p></div>
+      <div class="chart-box">
+        <div class="tradingview-widget-container">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
+{
+  "symbols": [["Gold 24K (₹ / gram)", "FX_IDC:XAUINRG|1D"]],
+  "chartOnly": false, "width": "100%", "height": "100%", "locale": "in",
+  "colorTheme": "light", "autosize": true, "showVolume": false, "showMA": false,
+  "hideDateRanges": false, "hideMarketStatus": false, "hideSymbolLogo": true,
+  "scalePosition": "right", "scaleMode": "Normal", "fontFamily": "Jost, sans-serif",
+  "fontSize": "10", "noTimeScale": false, "valuesTracking": "1", "changeMode": "price-and-percent",
+  "chartType": "area", "lineWidth": 2, "lineType": 0,
+  "lineColor": "rgba(184, 137, 47, 1)", "topColor": "rgba(217, 178, 95, 0.35)", "bottomColor": "rgba(217, 178, 95, 0.02)",
+  "dateRanges": ["1d|1", "1m|30", "3m|60", "12m|1D", "60m|1W", "all|1M"]
+}
+          </script>
+        </div>
+      </div>
+      <p class="note">International spot price (excludes import duty &amp; GST). Our shop rates are shown in the Price Calculator below. Chart by TradingView.</p>
+    </div>
+  </section>
 
   <section class="block calc" id="calculator">
     <div class="wrap">
@@ -365,19 +403,20 @@ footer a:hover{color:var(--gold-2)}
           </div>
           <div id="diaFields" style="display:none">
             <div class="row2">
-              <div><label>Diamond Type</label><select id="dtype"></select></div>
-              <div><label>Diamond Weight (carat)</label><input id="ct" type="number" min="0" step="0.01" value="0.50"></div>
+              <div><label>Stone Type</label><select id="dtype"></select></div>
+              <div><label>Shape</label><select id="shape"><option>Round</option><option>Princess</option><option>Oval</option><option>Cushion</option><option>Emerald</option><option>Pear</option><option>Marquise</option><option>Heart</option><option>Radiant</option><option>Asscher</option></select></div>
             </div>
             <div class="row2">
-              <div><label>Diamond Rate (₹ / carat)</label><div class="fixed"><span id="ctRate">—</span><small>Fixed</small></div></div>
+              <div><label>Weight (carat)</label><input id="ct" type="number" min="0" step="0.01" value="0.50"></div>
+              <div><label>Rate (₹ / carat)</label><div class="fixed"><span id="ctRate">—</span><small>Fixed</small></div></div>
             </div>
-            <p class="hint">Choose Natural or Lab-Grown (LGD). Exact price depends on cut, clarity and certificate.</p>
+            <p class="hint">Natural, Lab-Grown (LGD) or Colour Stone. Exact price depends on shape, cut, clarity and certificate.</p>
           </div>
         </div>
         <div class="result">
           <h3>Price Breakup</h3>
           <div class="line"><span id="lMetal">Metal value</span><b id="vMetal">₹0</b></div>
-          <div class="line" id="rowDia" style="display:none"><span>Diamond value</span><b id="vDia">₹0</b></div>
+          <div class="line" id="rowDia" style="display:none"><span>Stone value</span><b id="vDia">₹0</b></div>
           <div class="line"><span>Making charges</span><b id="vMaking">₹0</b></div>
           <div class="line"><span>GST (3%)</span><b id="vGst">₹0</b></div>
           <div class="total"><span>Estimated Total</span><b id="vTotal">₹0</b></div>
@@ -479,11 +518,6 @@ footer a:hover{color:var(--gold-2)}
     </div>
   </section>
 
-  <div class="band">
-    <h2>Come visit our workshop</h2>
-    <p>Kinari Bazar, Chandni Chowk, Delhi</p>
-    <a href="#contact" class="btn">Get Directions</a>
-  </div>
 </div>
 
 <!-- ================= CONTACT ================= -->
@@ -553,7 +587,7 @@ const RATES = {
   date: '16 Nov 2026',
   gold:    {'22K (916)':12640, '20K (833)':11056, '18K (750)':10342, '14K (585)':7764, '9K (375)':4977},
   silver:  {'925 Sterling':194},
-  diamond: {'Natural Diamond':0, 'Lab-Grown Diamond (LGD)':0},
+  diamond: {'Natural Diamond':0, 'Lab-Grown Diamond (LGD)':0, 'Colour Stone':0},
 };
 const MAKING = {gold:12, silver:10, diamond:15};
 let metal='gold';
@@ -588,18 +622,18 @@ function calc(){
   const gst=(mv+making+dv)*0.03, total=mv+making+dv+gst;
   $('vMetal').textContent=inr(mv); $('vMaking').textContent=inr(making);
   $('vDia').textContent=metal==='diamond'&&!dr?'On request':inr(dv);
-  $('vGst').textContent=inr(gst); $('vTotal').textContent=inr(total)+(metal==='diamond'&&!dr?' + diamond':'');
+  $('vGst').textContent=inr(gst); $('vTotal').textContent=inr(total)+(metal==='diamond'&&!dr?' + stone':'');
   const colour=metal==='gold'?$('colour').value+' ':'';
   $('lMetal').textContent=(metal==='silver'?'Silver':metal==='diamond'?'Gold':colour.trim())+' ('+w+' g × '+inr(r)+')';
-  let msg=`Hi Trikuta Fine Jewels, I want a quote:%0A${encodeURIComponent(colour+(metal==='silver'?'Silver ':metal==='diamond'?'Diamond jewellery – Gold ':'')+$('purity').value)}%0AWeight: ${w} g`;
-  if(metal==='diamond') msg+=`%0A${encodeURIComponent($('dtype').value)}: ${ct} ct`;
+  let msg=`Hi Trikuta Fine Jewels, I want a quote:%0A${encodeURIComponent(colour+(metal==='silver'?'Silver ':metal==='diamond'?'Diamond / stone jewellery – Gold ':'')+$('purity').value)}%0AWeight: ${w} g`;
+  if(metal==='diamond') msg+=`%0A${encodeURIComponent($('dtype').value+' – '+$('shape').value)}: ${ct} ct`;
   msg+=`%0AWebsite estimate: ${encodeURIComponent($('vTotal').textContent)}`;
   $('calcWa').href='https://wa.me/919711825830?text='+msg;
 }
 document.querySelectorAll('#ctabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#ctabs button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); metal=b.dataset.m; fillPurity();
 });
-['purity','dtype','colour'].forEach(id=>$(id).addEventListener('change',()=>{showRates();calc();}));
+['purity','dtype','colour','shape'].forEach(id=>$(id).addEventListener('change',()=>{showRates();calc();}));
 ['weight','ct'].forEach(id=>$(id).addEventListener('input',calc));
 fillPurity();
 // live rates from admin panel (rates.json)
@@ -607,7 +641,7 @@ fetch('rates.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null
   if(!d||!d.gold) return;
   if(d.gold['20K (833)']) RATES.gold=d.gold;
   if(d.silver&&d.silver['925 Sterling']) RATES.silver=d.silver;
-  if(d.diamond) RATES.diamond=d.diamond;
+  if(d.diamond) RATES.diamond=Object.assign({'Natural Diamond':0,'Lab-Grown Diamond (LGD)':0,'Colour Stone':0},d.diamond);
   if(d.making) Object.assign(MAKING,d.making);
   if(d.updatedAt) RATES.date=new Date(d.updatedAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
   fillPurity();

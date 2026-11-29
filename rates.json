@@ -13,7 +13,8 @@
   },
   "diamond": {
     "Natural Diamond": 0,
-    "Lab-Grown Diamond (LGD)": 0
+    "Lab-Grown Diamond (LGD)": 0,
+    "Colour Stone": 0
   },
   "making": {
     "gold": 12,

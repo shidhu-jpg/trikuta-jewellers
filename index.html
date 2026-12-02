@@ -10,9 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1a1410; --ink-2:#2a211b; --cream:#faf6ef; --paper:#f3ebdd;
-  --gold:#b8892f; --gold-2:#d9b25f; --gold-soft:#efe0bd; --muted:#6e6357;
-  --line:rgba(184,137,47,.28);
+  --ink:#4b0618; --ink-2:#3a0412; --cream:#fbf6f0; --paper:#f6ebe2;
+  --gold:#b47712; --gold-2:#f4ad2d; --gold-soft:#fbe3b8; --muted:#6e5a5c;
+  --line:rgba(180,119,18,.3);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}
 .strip{background:var(--ink);color:var(--gold-soft);font-size:.78rem;letter-spacing:.08em;text-align:center;padding:7px 12px}
 
 /* nav */
-header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;background:rgba(251,246,240,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
 .logo{display:flex;align-items:center;gap:10px}
 .logo-mark{width:38px;height:38px}
@@ -41,6 +41,8 @@ nav a:hover,nav a.active{color:var(--gold);border-color:var(--gold)}
 .btn{display:inline-block;padding:13px 30px;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;border:1px solid var(--gold);transition:.3s;cursor:pointer}
 .btn-gold{background:var(--gold);color:#fff}
 .btn-gold:hover{background:var(--ink);border-color:var(--ink)}
+.hero .btn-gold,.result .btn-gold,.info-card .btn-gold{background:var(--gold-2);border-color:var(--gold-2);color:var(--ink);font-weight:600}
+.hero .btn-gold:hover,.result .btn-gold:hover{background:#fff;border-color:#fff;color:var(--ink)}
 .btn-line{color:var(--gold-soft);border-color:var(--gold-2)}
 .btn-line:hover{background:var(--gold-2);color:var(--ink)}
 
@@ -50,13 +52,13 @@ nav a:hover,nav a.active{color:var(--gold);border-color:var(--gold)}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* hero */
-.hero{background:radial-gradient(ellipse at 75% 40%,#3a2c1c 0%,var(--ink) 65%);color:var(--cream);overflow:hidden;position:relative}
+.hero{background:radial-gradient(ellipse at 75% 40%,#7a1230 0%,var(--ink) 65%);color:var(--cream);overflow:hidden;position:relative}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;min-height:560px;padding-top:50px;padding-bottom:50px}
 .eyebrow{font-size:.76rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-2);margin-bottom:18px;display:flex;align-items:center;gap:12px}
 .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold-2)}
 .hero h1{font-size:clamp(2.6rem,5.5vw,4.4rem);font-weight:500}
 .hero h1 em{color:var(--gold-2);font-style:italic}
-.hero p{color:#d6cbbb;max-width:470px;margin:22px 0 34px;font-weight:300;font-size:1.05rem}
+.hero p{color:#ecd9d2;max-width:470px;margin:22px 0 34px;font-weight:300;font-size:1.05rem}
 .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
 .hero-art{display:flex;justify-content:center}
 .hero-photo{position:relative;width:100%;max-width:440px;aspect-ratio:4/5}
@@ -84,7 +86,7 @@ section.block{padding:90px 0}
 /* collection cards */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .card{background:#fff;border:1px solid var(--line);transition:.35s;position:relative;overflow:hidden}
-.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(26,20,16,.12)}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(75,6,24,.14)}
 .card .art{height:260px;overflow:hidden;background:var(--paper)}
 .card .art img{width:100%;height:100%;object-fit:cover;transition:.6s}
 .card:hover .art img{transform:scale(1.07)}
@@ -101,38 +103,38 @@ section.block{padding:90px 0}
 
 /* why */
 .why{background:var(--ink);color:var(--cream)}
-.why .head p{color:#bfb3a2}
+.why .head p{color:#dbc2ba}
 .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.why-item{border:1px solid rgba(217,178,95,.25);padding:30px 24px;text-align:center;transition:.3s}
-.why-item:hover{border-color:var(--gold-2);background:rgba(217,178,95,.05)}
+.why-item{border:1px solid rgba(244,173,45,.25);padding:30px 24px;text-align:center;transition:.3s}
+.why-item:hover{border-color:var(--gold-2);background:rgba(244,173,45,.05)}
 .why-item svg{width:44px;height:44px;margin-bottom:14px}
 .why-item h3{font-size:1.35rem;color:var(--gold-2);margin-bottom:6px}
-.why-item p{font-size:.88rem;color:#bfb3a2;font-weight:300}
+.why-item p{font-size:.88rem;color:#dbc2ba;font-weight:300}
 
 /* cta band */
-.band{background:linear-gradient(120deg,rgba(184,137,47,.92),rgba(110,80,20,.92)),url('https://images.unsplash.com/photo-1602527418456-8b5cd2c7a4c2?auto=format&fit=crop&w=1600&q=75') center/cover;color:#fff;text-align:center;padding:64px 22px}
+.band{background:linear-gradient(120deg,rgba(75,6,24,.94),rgba(46,3,14,.94)),url('https://images.unsplash.com/photo-1602527418456-8b5cd2c7a4c2?auto=format&fit=crop&w=1600&q=75') center/cover;color:#fff;text-align:center;padding:64px 22px}
 .band h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:500}
 .band p{opacity:.9;margin:10px 0 26px}
-.band .btn{background:#fff;color:var(--ink);border-color:#fff}
-.band .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.band .btn{background:var(--gold-2);color:var(--ink);border-color:var(--gold-2);font-weight:600}
+.band .btn:hover{background:#fff;color:var(--ink);border-color:#fff}
 
 /* ABOUT */
 .page-hero{background:var(--ink);color:var(--cream);text-align:center;padding:80px 22px 70px;position:relative;overflow:hidden}
 .page-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent)}
 .page-hero .eyebrow{justify-content:center}
 .page-hero h1{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:500}
-.page-hero p{color:#bfb3a2;margin-top:10px}
+.page-hero p{color:#dbc2ba;margin-top:10px}
 .crumb{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);margin-top:18px}
 
 .story{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
-.portrait{position:relative;aspect-ratio:3/4;background:radial-gradient(ellipse at 50% 35%,#2a2118 0%,#000 70%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-.portrait::before{content:"";position:absolute;inset:16px;border:1px solid rgba(217,178,95,.45);z-index:2;pointer-events:none}
+.portrait{position:relative;aspect-ratio:3/4;background:radial-gradient(ellipse at 50% 35%,#6a0b22 0%,#000 70%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.portrait::before{content:"";position:absolute;inset:16px;border:1px solid rgba(244,173,45,.45);z-index:2;pointer-events:none}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .portrait .badge{position:absolute;right:-1px;bottom:32px;z-index:3;background:var(--gold);color:#fff;padding:16px 22px;text-align:center}
 .portrait .badge b{display:block;font-family:'Cormorant Garamond';font-size:2.4rem;line-height:1}
 .portrait .badge span{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
 .story h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:18px}
-.story p{color:#4a4037;margin-bottom:14px}
+.story p{color:#4a3437;margin-bottom:14px}
 .sign{margin-top:22px;display:flex;align-items:center;gap:16px}
 .sign .name{font-family:'Cormorant Garamond';font-style:italic;font-size:2rem;color:var(--gold)}
 .sign small{display:block;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -166,11 +168,11 @@ section.block{padding:90px 0}
 .info-row{display:flex;gap:16px;margin-bottom:22px}
 .info-row svg{flex:0 0 22px;width:22px;height:22px;margin-top:3px}
 .info-row b{display:block;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);font-weight:500}
-.info-row span{color:#d6cbbb;font-weight:300}
+.info-row span{color:#ecd9d2;font-weight:300}
 form{background:#fff;border:1px solid var(--line);padding:38px 34px}
 form h3{font-size:1.9rem;margin-bottom:20px}
 label{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-input,select,textarea{width:100%;padding:12px 14px;border:1px solid #dcd2c1;background:var(--cream);font-family:inherit;font-size:.95rem;margin-bottom:16px;outline:none;transition:.2s}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #e3cfc6;background:var(--cream);font-family:inherit;font-size:.95rem;margin-bottom:16px;outline:none;transition:.2s}
 input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .form-msg{display:none;margin-top:14px;padding:12px 14px;background:var(--gold-soft);color:var(--ink-2);font-size:.9rem}
 
@@ -193,11 +195,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 /* team */
 .team{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:center;max-width:900px;margin:0 auto}
 .team-photo{position:relative;aspect-ratio:1/1.04;overflow:hidden;background:#2b2b2b}
-.team-photo::after{content:"";position:absolute;inset:12px;border:1px solid rgba(217,178,95,.55);pointer-events:none}
+.team-photo::after{content:"";position:absolute;inset:12px;border:1px solid rgba(244,173,45,.55);pointer-events:none}
 .team-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .team .role{display:inline-block;background:var(--gold);color:#fff;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;margin-bottom:14px}
 .team h3{font-size:2.3rem;margin-bottom:10px}
-.team p{color:#4a4037;margin-bottom:12px}
+.team p{color:#4a3437;margin-bottom:12px}
 .team .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 @media(max-width:900px){.team{grid-template-columns:1fr;gap:26px}.team-photo{max-width:300px;margin:0 auto}}
 
@@ -225,25 +227,25 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .fixed small{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
 .result{background:var(--ink);color:var(--cream);padding:32px 30px;position:sticky;top:90px}
 .result h3{font-size:1.6rem;color:var(--gold-2);margin-bottom:16px}
-.line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(217,178,95,.25);font-size:.95rem;color:#d6cbbb}
+.line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(244,173,45,.25);font-size:.95rem;color:#ecd9d2}
 .line b{color:var(--cream);font-weight:500}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
 .total span{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2)}
 .total b{font-family:'Cormorant Garamond';font-size:2.4rem;color:#fff}
-.result .note{font-size:.76rem;color:#9d9282;margin:16px 0 18px;line-height:1.5}
+.result .note{font-size:.76rem;color:#c4a69e;margin:16px 0 18px;line-height:1.5}
 .result .btn{width:100%;text-align:center}
 .rate-date{display:inline-block;font-size:.74rem;letter-spacing:.1em;background:var(--gold-soft);color:var(--ink-2);padding:4px 10px;margin-bottom:16px}
 @media(max-width:900px){.calc-grid{grid-template-columns:1fr}.result{position:static}}
 
 /* footer */
-footer{background:#120e0b;color:#a89c8b;padding:60px 0 24px;font-size:.9rem}
+footer{background:#2e030e;color:#cfb1a9;padding:60px 0 24px;font-size:.9rem}
 .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
 footer h4{font-family:'Cormorant Garamond';color:var(--gold-2);font-size:1.3rem;margin-bottom:12px;font-weight:600}
 footer ul{list-style:none}
 footer li{margin-bottom:6px}
 footer a:hover{color:var(--gold-2)}
-.f-bottom{border-top:1px solid rgba(217,178,95,.15);padding-top:20px;text-align:center;font-size:.78rem;letter-spacing:.06em}
-.admin-btn{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 12px;border:1px solid rgba(217,178,95,.45);color:var(--gold-2);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;transition:.25s}
+.f-bottom{border-top:1px solid rgba(244,173,45,.15);padding-top:20px;text-align:center;font-size:.78rem;letter-spacing:.06em}
+.admin-btn{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 12px;border:1px solid rgba(244,173,45,.45);color:var(--gold-2);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;transition:.25s}
 .admin-btn:hover{background:var(--gold-2);color:var(--ink)}
 .admin-btn svg{width:12px;height:12px}
 
@@ -282,7 +284,7 @@ footer a:hover{color:var(--gold-2)}
 <header>
   <div class="wrap nav">
     <a href="#home" class="logo">
-      <svg class="logo-mark" viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c878"/><stop offset="1" stop-color="#9c7322"/></linearGradient></defs><path d="M20 3 L35 15 L20 37 L5 15 Z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M5 15 H35 M13 15 L20 3 L27 15 L20 37 Z" fill="none" stroke="url(#lg)" stroke-width="1.2"/></svg>
+      <svg class="logo-mark" viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbcf6a"/><stop offset="1" stop-color="#d48a12"/></linearGradient></defs><path d="M20 3 L35 15 L20 37 L5 15 Z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M5 15 H35 M13 15 L20 3 L27 15 L20 37 Z" fill="none" stroke="url(#lg)" stroke-width="1.2"/></svg>
       <span class="logo-text">Trikuta Fine Jewels<small>SINCE 2018 · DELHI</small></span>
     </a>
     <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><span></span><span></span><span></span></button>
@@ -421,10 +423,10 @@ footer a:hover{color:var(--gold-2)}
     <div class="wrap">
       <div class="head"><div class="eyebrow">Why Us</div><h2>Why buyers choose Trikuta Fine Jewels</h2><p>Retailers across India and families from Delhi trust us for the same four reasons.</p></div>
       <div class="why-grid">
-        <div class="why-item"><svg viewBox="0 0 44 44" fill="none" stroke="#d9b25f" stroke-width="1.6"><path d="M22 4 L38 12 V22 C38 31 31 38 22 40 C13 38 6 31 6 22 V12 Z"/><path d="M15 22 l5 5 9-10"/></svg><h3>Certified Purity</h3><p>BIS hallmarked gold and certified diamonds with every bill.</p></div>
-        <div class="why-item"><svg viewBox="0 0 44 44" fill="none" stroke="#d9b25f" stroke-width="1.6"><path d="M6 34 L22 8 L38 34 Z"/><path d="M14 34 V26 H30 V34"/></svg><h3>Factory Prices</h3><p>Straight from our own workshop — no showroom markup.</p></div>
-        <div class="why-item"><svg viewBox="0 0 44 44" fill="none" stroke="#d9b25f" stroke-width="1.6"><circle cx="22" cy="22" r="15"/><path d="M22 12 V22 L29 27"/></svg><h3>Custom Orders</h3><p>Share a photo or idea — we design and deliver on time.</p></div>
-        <div class="why-item"><svg viewBox="0 0 44 44" fill="none" stroke="#d9b25f" stroke-width="1.6"><path d="M8 18 H36 V36 H8 Z"/><path d="M14 18 V12 a8 8 0 0 1 16 0 V18"/></svg><h3>Bulk Supply</h3><p>Reliable wholesale for jewellers and resellers, any quantity.</p></div>
+        <div class="why-item"><svg viewBox="0 0 44 44" fill="none" stroke="#f4ad2d" stroke-width="1.6"><path d="M22 4 L38 12 V22 C38 31 31 38 22 40 C13 38 6 31 6 22 V12 Z"/><path d="M15 22 l5 5 9-10"/></svg><h3>Certified Purity</h3><p>BIS hallmarked gold and certified diamonds with every bill.</p></div>
+        <div class="why-item"><svg viewBox="0 0 44 44" fill="none" stroke="#f4ad2d" stroke-width="1.6"><path d="M6 34 L22 8 L38 34 Z"/><path d="M14 34 V26 H30 V34"/></svg><h3>Factory Prices</h3><p>Straight from our own workshop — no showroom markup.</p></div>
+        <div class="why-item"><svg viewBox="0 0 44 44" fill="none" stroke="#f4ad2d" stroke-width="1.6"><circle cx="22" cy="22" r="15"/><path d="M22 12 V22 L29 27"/></svg><h3>Custom Orders</h3><p>Share a photo or idea — we design and deliver on time.</p></div>
+        <div class="why-item"><svg viewBox="0 0 44 44" fill="none" stroke="#f4ad2d" stroke-width="1.6"><path d="M8 18 H36 V36 H8 Z"/><path d="M14 18 V12 a8 8 0 0 1 16 0 V18"/></svg><h3>Bulk Supply</h3><p>Reliable wholesale for jewellers and resellers, any quantity.</p></div>
       </div>
     </div>
   </section>
@@ -522,9 +524,9 @@ footer a:hover{color:var(--gold-2)}
     <div class="wrap contact-grid">
       <div class="info-card">
         <h3>Trikuta Fine Jewels</h3>
-        <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b25f" stroke-width="1.6"><path d="M12 22 C12 22 4 14 4 9 a8 8 0 0 1 16 0 c0 5-8 13-8 13z"/><circle cx="12" cy="9" r="3"/></svg><div><b>Workshop Address</b><span>Kinari Bazar,<br>Chandni Chowk, Delhi – 110006</span></div></div>
-        <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b25f" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><div><b>Phone / WhatsApp</b><span><a href="tel:+919711825830">+91 97118 25830</a></span></div></div>
-        <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b25f" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Shop Timings</b><span>Mon – Sat: 11:00 AM – 8:00 PM<br>Sunday: Closed</span></div></div>
+        <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="#f4ad2d" stroke-width="1.6"><path d="M12 22 C12 22 4 14 4 9 a8 8 0 0 1 16 0 c0 5-8 13-8 13z"/><circle cx="12" cy="9" r="3"/></svg><div><b>Workshop Address</b><span>Kinari Bazar,<br>Chandni Chowk, Delhi – 110006</span></div></div>
+        <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="#f4ad2d" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><div><b>Phone / WhatsApp</b><span><a href="tel:+919711825830">+91 97118 25830</a></span></div></div>
+        <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="#f4ad2d" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Shop Timings</b><span>Mon – Sat: 11:00 AM – 8:00 PM<br>Sunday: Closed</span></div></div>
         
         <a class="btn btn-line" href="https://www.google.com/maps/search/Kinari+Bazar+Chandni+Chowk+Delhi" target="_blank" rel="noopener" style="margin-top:8px">Open in Google Maps</a>
       </div>

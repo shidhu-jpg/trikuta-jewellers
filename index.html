@@ -28,7 +28,11 @@ a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;z-index:50;background:rgba(251,246,240,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
 .logo{display:flex;align-items:center;gap:10px}
-.logo-mark{width:38px;height:38px}
+.logo-badge{width:46px;height:46px;background:var(--ink);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 46px}
+.logo-mark{width:34px;height:30px}
+.durga{width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid var(--gold-2);box-shadow:0 0 0 3px rgba(244,173,45,.18);flex:0 0 46px;margin-left:24px;display:block}
+.durga img{width:100%;height:100%;object-fit:cover;display:block}
+.nav-right{display:flex;align-items:center}
 .logo-text{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;letter-spacing:.02em}
 .logo-text small{display:block;font-family:'Jost';font-size:.6rem;letter-spacing:.32em;color:var(--gold);font-weight:500;margin-top:-4px}
 nav ul{display:flex;gap:30px;list-style:none}
@@ -178,6 +182,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 
 
 
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{background:#fff;border:1px solid var(--line);padding:26px 20px;text-align:center;transition:.3s}
+.svc:hover{border-color:var(--gold);transform:translateY(-4px)}
+.svc svg{width:40px;height:40px;margin-bottom:12px}
+.svc h3{font-size:1.35rem;color:var(--ink);margin-bottom:6px}
+.svc p{font-size:.86rem;color:var(--muted)}
+@media(max-width:900px){.services{grid-template-columns:repeat(2,1fr)}}
+
 /* materials */
 .materials{display:grid;grid-template-columns:1.2fr .8fr 1.3fr;gap:22px;margin-top:40px}
 .mat{background:#fff;border:1px solid var(--line);padding:26px 24px}
@@ -256,6 +270,9 @@ footer a:hover{color:var(--gold-2)}
 
 /* responsive */
 @media(max-width:900px){
+  .durga{width:40px;height:40px;flex-basis:40px;margin:0 12px 0 0}
+  .logo-text small{letter-spacing:.12em;font-size:.5rem;white-space:nowrap}
+  .logo-badge{width:40px;height:40px;flex-basis:40px}.logo-mark{width:30px;height:26px}
   .portrait{max-width:380px;width:100%;margin:0 auto}
   .logo-text{font-size:1.2rem}
   .hero .wrap,.story,.contact-grid{grid-template-columns:1fr}
@@ -279,21 +296,24 @@ footer a:hover{color:var(--gold-2)}
 </head>
 <body>
 
-<div class="strip">✦ MANUFACTURER · WHOLESALE & RETAIL · BIS HALLMARKED GOLD · CHANDNI CHOWK, DELHI ✦</div>
+<div class="strip">✦ JEWELLERY DESIGN · MANUFACTURING · RENDERING · CATALOG ✦</div>
 
 <header>
   <div class="wrap nav">
     <a href="#home" class="logo">
-      <svg class="logo-mark" viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbcf6a"/><stop offset="1" stop-color="#d48a12"/></linearGradient></defs><path d="M20 3 L35 15 L20 37 L5 15 Z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M5 15 H35 M13 15 L20 3 L27 15 L20 37 Z" fill="none" stroke="url(#lg)" stroke-width="1.2"/></svg>
-      <span class="logo-text">Trikuta Fine Jewels<small>SINCE 2018 · DELHI</small></span>
+      <span class="logo-badge"><svg class="logo-mark" viewBox="0 0 460 392" aria-hidden="true"><g fill="#f4ad2d" stroke="#4b0618" stroke-width="12" stroke-linejoin="round"><path d="M95 112 L150 46 L178 80 L230 14 L268 62 L300 38 L365 112 Z"/><path d="M95 112 H365 L432 185 L230 372 L25 185 Z"/><path d="M25 185 L95 112 L160 185 L230 112 L300 185 L365 112 L432 185 M25 185 H432 M160 185 L230 372 L300 185" fill="none"/></g></svg></span>
+      <span class="logo-text">Trikuta Fine Jewels<small>THE PINNACLE OF BRILLIANCE</small></span>
     </a>
-    <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <div class="nav-right">
     <nav><ul id="menu">
       <li><a href="#home" data-v="home">Home</a></li>
       <li><a href="#about" data-v="about">About Us</a></li>
       <li><a href="#calculator" data-v="calculator">Price Calculator</a></li>
       <li><a href="#contact" data-v="contact">Contact</a></li>
     </ul></nav>
+    <span class="durga" title="Jai Mata Di"><img src="images/maa-durga.jpg" alt="Maa Durga" width="160" height="160"></span>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
@@ -323,6 +343,14 @@ footer a:hover{color:var(--gold-2)}
       <div><b>B2B + B2C</b><span>Wholesale &amp; Retail</span></div>
     </div>
   </div>
+
+  <section class="block" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="head"><div class="eyebrow">What We Do</div><h2>Our services</h2></div>
+      <div class="services"><div class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="#b47712" stroke-width="1.6"><path d="M8 32 L28 12 l4 4 L12 36 H8z"/><path d="M25 15 l4 4"/></svg><h3>Jewellery Design</h3><p>Custom designs from your idea, photo or occasion.</p></div><div class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="#b47712" stroke-width="1.6"><path d="M6 34 V18 l8 5 v-5 l8 5 v-5 l8 5 V34z"/><path d="M30 34 V8 h4 v26"/></svg><h3>Manufacturing</h3><p>In-house making in gold, silver, diamond and stones.</p></div><div class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="#b47712" stroke-width="1.6"><path d="M20 5 L34 13 V27 L20 35 L6 27 V13z"/><path d="M6 13 L20 21 L34 13 M20 21 V35"/></svg><h3>Rendering</h3><p>Realistic 3D renders so you see the piece before it is made.</p></div><div class="svc"><svg viewBox="0 0 40 40" fill="none" stroke="#b47712" stroke-width="1.6"><rect x="7" y="6" width="22" height="28"/><path d="M13 6 v28 M17 13 h8 M17 18 h8 M33 10 v26 H11"/></svg><h3>Catalog</h3><p>Ready catalogues for retailers and wholesale buyers.</p></div></div>
+    </div>
+  </section>
+
 
   <section class="block">
     <div class="wrap">
@@ -450,17 +478,17 @@ footer a:hover{color:var(--gold-2)}
   <section class="block">
     <div class="wrap story">
       <div class="portrait">
-        <img src="images/gaurav.jpg" alt="Gaurav, Founder of Trikuta Fine Jewels" loading="lazy" width="580" height="774">
+        <img src="images/gaurav.jpg" alt="Gourav, Founder of Trikuta Fine Jewels" loading="lazy" width="580" height="774">
         <div class="badge"><b>7+</b><span>Years</span></div>
       </div>
       <div>
         <div class="eyebrow" style="color:var(--gold)">Meet the Founder</div>
         <h2>From the workbench to a trusted manufacturer</h2>
-        <p>Trikuta Fine Jewels is run by <strong>Gaurav</strong>, a jeweller who has spent more than seven years learning the trade in the lanes of Chandni Chowk. He started at the workbench — watching karigars, learning how gold is melted, shaped and finished, and understanding why purity matters more than shine.</p>
+        <p>Trikuta Fine Jewels is run by <strong>Gourav</strong>, a jeweller who has spent more than seven years learning the trade in the lanes of Chandni Chowk. He started at the workbench — watching karigars, learning how gold is melted, shaped and finished, and understanding why purity matters more than shine.</p>
         <p>Today our workshop in <strong>Kinari Bazar, Chandni Chowk</strong> manufactures gold, silver and diamond jewellery for retailers, resellers and families. Being the manufacturer means we control every step — design, casting, stone setting, polishing and quality checks — under one roof.</p>
-        <p>Gaurav brings what many old shops miss: a young eye for modern designs, quick replies on WhatsApp and transparent pricing — while keeping the traditional craftsmanship Kinari Bazar is famous for.</p>
+        <p>Gourav brings what many old shops miss: a young eye for modern designs, quick replies on WhatsApp and transparent pricing — while keeping the traditional craftsmanship Kinari Bazar is famous for.</p>
         <div class="sign">
-          <div><span class="name">Gaurav</span><small>Founder &amp; Master Jeweller</small></div>
+          <div><span class="name">Gourav Kumar</span><small>Founder &amp; Master Jeweller</small></div>
         </div>
       </div>
     </div>
@@ -468,14 +496,14 @@ footer a:hover{color:var(--gold-2)}
 
   <div class="quote">
     <blockquote>"Jewellery is bought once and worn for a lifetime. So every piece that leaves my workshop has to be worth that trust."</blockquote>
-    <cite>— Gaurav, Founder</cite>
+    <cite>— Gourav, Founder</cite>
   </div>
 
   <section class="block">
     <div class="wrap">
       <div class="head"><div class="eyebrow">Our Journey</div><h2>Seven years in the making</h2></div>
       <div class="timeline">
-        <div class="t-item"><div class="yr">2018</div><div class="dot"></div><div class="txt"><h3>The first lessons</h3><p>Gaurav starts learning jewellery making in the workshops of Kinari Bazar.</p></div></div>
+        <div class="t-item"><div class="yr">2018</div><div class="dot"></div><div class="txt"><h3>The first lessons</h3><p>Gourav starts learning jewellery making in the workshops of Kinari Bazar.</p></div></div>
         <div class="t-item"><div class="yr">2020</div><div class="dot"></div><div class="txt"><h3>Mastering the metals</h3><p>Hands-on work across gold casting, silver craft and diamond setting.</p></div></div>
         <div class="t-item"><div class="yr">2023</div><div class="dot"></div><div class="txt"><h3>Own manufacturing unit</h3><p>Trikuta Fine Jewels begins manufacturing from Kinari Bazar, supplying local retailers.</p></div></div>
         <div class="t-item"><div class="yr">Today</div><div class="dot"></div><div class="txt"><h3>Wholesale &amp; retail</h3><p>Serving jewellers across India and walk-in customers with custom orders.</p></div></div>
@@ -526,6 +554,7 @@ footer a:hover{color:var(--gold-2)}
         <h3>Trikuta Fine Jewels</h3>
         <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="#f4ad2d" stroke-width="1.6"><path d="M12 22 C12 22 4 14 4 9 a8 8 0 0 1 16 0 c0 5-8 13-8 13z"/><circle cx="12" cy="9" r="3"/></svg><div><b>Workshop Address</b><span>Kinari Bazar,<br>Chandni Chowk, Delhi – 110006</span></div></div>
         <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="#f4ad2d" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><div><b>Phone / WhatsApp</b><span><a href="tel:+919711825830">+91 97118 25830</a></span></div></div>
+        <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="#f4ad2d" stroke-width="1.6"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><div><b>Email</b><span><a href="mailto:trikutafinejewels@gmail.com">trikutafinejewels@gmail.com</a></span></div></div>
         <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="#f4ad2d" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Shop Timings</b><span>Mon – Sat: 11:00 AM – 8:00 PM<br>Sunday: Closed</span></div></div>
         
         <a class="btn btn-line" href="https://www.google.com/maps/search/Kinari+Bazar+Chandni+Chowk+Delhi" target="_blank" rel="noopener" style="margin-top:8px">Open in Google Maps</a>
@@ -550,7 +579,7 @@ footer a:hover{color:var(--gold-2)}
     <div class="f-grid">
       <div><h4>Trikuta Fine Jewels</h4><p>Manufacturer of gold, silver and diamond jewellery in the heart of Chandni Chowk. Wholesale &amp; retail, custom orders welcome.</p></div>
       <div><h4>Explore</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#calculator">Price Calculator</a></li><li><a href="#contact">Contact</a></li></ul></div>
-      <div><h4>Visit</h4><p>Kinari Bazar,<br>Chandni Chowk, Delhi – 110006<br>+91 97118 25830</p></div>
+      <div><h4>Visit</h4><p>Kinari Bazar,<br>Chandni Chowk, Delhi – 110006<br>+91 97118 25830<br><a href="mailto:trikutafinejewels@gmail.com">trikutafinejewels@gmail.com</a></p></div>
     </div>
     <div class="f-bottom">© 2026 Trikuta Fine Jewels. All rights reserved. · Sample photos: Unsplash
       <a class="admin-btn" href="admin.html" rel="nofollow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin</a></div>

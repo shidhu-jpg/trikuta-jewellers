@@ -73,7 +73,7 @@ nav a:hover,nav a.active{color:var(--gold);border-color:var(--gold)}
 
 /* trust bar */
 .trust{background:var(--paper);border-bottom:1px solid var(--line)}
-.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.trust .wrap{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
 .trust div{padding:26px 10px;border-right:1px solid var(--line)}
 .trust div:last-child{border:0}
 .trust b{display:block;font-family:'Cormorant Garamond';font-size:2rem;color:var(--gold);font-weight:700}
@@ -228,6 +228,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,158,91,0)}100%{box-shadow:0 0 0 0 rgba(47,158,91,0)}}
 @media(max-width:900px){.chart-box{padding:12px 14px}}
 
+
+/* shapes */
+.shapes-sec{background:var(--paper);border-top:1px solid var(--line)}
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.shape{background:#fff;border:1px solid var(--line);padding:18px 10px 14px;text-align:center;transition:.25s}
+.shape:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 24px rgba(75,6,24,.08)}
+.shape svg{width:62px;height:62px;display:block;margin:0 auto 10px}
+.shape h4{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--ink);line-height:1.2}
+.shape small{display:block;font-size:.8rem;color:var(--muted);margin-top:3px}
+.shape .n{font-size:.68rem;letter-spacing:.14em;color:var(--gold);display:block;margin-bottom:4px}
+@media(max-width:600px){.shapes{grid-template-columns:repeat(3,1fr);gap:8px}.shape{padding:12px 4px 10px}.shape svg{width:46px;height:46px}.shape h4{font-size:.95rem}.shape small{font-size:.7rem}}
+
 /* calculator */
 .calc{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .calc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
@@ -278,8 +290,11 @@ footer a:hover{color:var(--gold-2)}
   .hero .wrap,.story,.contact-grid{grid-template-columns:1fr}
   .hero-art{order:-1}.hero-photo{max-width:300px;margin:10px auto 0}
   .cards,.values{grid-template-columns:1fr}
-  .why-grid,.trust .wrap{grid-template-columns:repeat(2,1fr)}
-  .trust div:nth-child(2){border-right:0}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .trust .wrap{grid-template-columns:repeat(3,1fr)}
+  .trust b{font-size:1.5rem}
+  .trust span{font-size:.66rem}
+  
   .f-grid{grid-template-columns:1fr}
   .burger{display:block}
   nav ul{position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .35s}
@@ -338,7 +353,6 @@ footer a:hover{color:var(--gold-2)}
   <div class="trust">
     <div class="wrap">
       <div><b>7+</b><span>Years of Craft</span></div>
-      <div><b>3</b><span>Metals · Gold, Silver, Diamond</span></div>
       <div><b>100%</b><span>Hallmarked Purity</span></div>
       <div><b>B2B + B2C</b><span>Wholesale &amp; Retail</span></div>
     </div>
@@ -374,16 +388,23 @@ footer a:hover{color:var(--gold-2)}
           <div class="chips"><span class="chip dark">925 Silver</span></div>
         </div>
         <div class="mat">
-          <h3>Diamond &amp; Stones</h3><div class="sub">3 types · 10 shapes</div>
+          <h3>Diamond &amp; Stones</h3><div class="sub">3 types · 19 shapes</div>
           <div class="lbl">Type</div>
           <div class="chips"><span class="chip dark">Natural Diamond</span><span class="chip dark">LGD · Lab-Grown Diamond</span><span class="chip dark">Colour Stone</span></div>
           <div class="lbl">Shapes</div>
-          <div class="chips"><span class="chip">Round</span><span class="chip">Princess</span><span class="chip">Oval</span><span class="chip">Cushion</span><span class="chip">Emerald</span><span class="chip">Pear</span><span class="chip">Marquise</span><span class="chip">Heart</span><span class="chip">Radiant</span><span class="chip">Asscher</span></div>
+          <div class="chips"><a class="chip" href="#shapes" onclick="document.getElementById('shapes').scrollIntoView({behavior:'smooth'});return false">19 diamond shapes →</a></div>
         </div>
       </div>
     </div>
   </section>
 
+
+  <section class="block shapes-sec" id="shapes">
+    <div class="wrap">
+      <div class="head"><div class="eyebrow">Diamond Shapes</div><h2>19 shapes &amp; cuts we make</h2><p>Natural, Lab-Grown (LGD) and colour stones — available in every shape below. Ask us for the exact cut before ordering.</p></div>
+      <div class="shapes"><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="22" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M30 14 L41 19 L46 30 L41 41 L30 46 L19 41 L14 30 L19 19 Z M30 8 V14 M30 46 V52 M8 30 H14 M46 30 H52" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">01</span><h4>Round Brilliant</h4><small>गोल</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="30" rx="16" ry="23" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><ellipse cx="30" cy="30" rx="8" ry="13" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">02</span><h4>Oval</h4><small>अंडाकार</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="14" y="6" width="32" height="48" rx="11" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><rect x="21" y="15" width="18" height="30" rx="5" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">03</span><h4>Elongated Cushion</h4><small>लंबा कुशन</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="8" width="44" height="44" rx="13" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><rect x="18" y="18" width="24" height="24" rx="6" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">04</span><h4>Cushion</h4><small>मुलायम कोनों वाला चौकोर</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="9" y="9" width="42" height="42" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M9 9 L51 51 M51 9 L9 51 M30 9 V51 M9 30 H51" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">05</span><h4>Princess</h4><small>चौकोर</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5 C38 16 47 28 47 38 A17 17 0 0 1 13 38 C13 28 22 16 30 5 Z" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M30 14 L30 52 M18 38 H42" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">06</span><h4>Pear</h4><small>बूंद / नाशपाती आकार</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4 Q55 30 30 56 Q5 30 30 4 Z" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M30 4 V56 M17 30 H43" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">07</span><h4>Marquise</h4><small>नाव / आँख आकार</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 6 H39 L47 14 V46 L39 54 H21 L13 46 V14 Z" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M24 13 H36 L41 18 V42 L36 47 H24 L19 42 V18 Z" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">08</span><h4>Emerald</h4><small>सीढ़ीदार आयताकार</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M19 8 H41 L52 19 V41 L41 52 H19 L8 41 V19 Z" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M23 16 H37 L44 23 V37 L37 44 H23 L16 37 V23 Z" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/><path d="M8 19 L16 23 M19 8 L23 16 M52 19 L44 23 M41 8 L37 16" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">09</span><h4>Asscher</h4><small>सीढ़ीदार चौकोर</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M19 6 H41 L48 13 V47 L41 54 H19 L12 47 V13 Z" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M12 13 L48 47 M48 13 L12 47 M30 6 V54" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">10</span><h4>Radiant</h4><small>कटे कोनों वाला आयताकार</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M23 4 H37 L44 11 V49 L37 56 H23 L16 49 V11 Z" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M25 10 H35 L39 14 V46 L35 50 H25 L21 46 V14 Z" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">11</span><h4>Elongated Emerald</h4><small>लंबा सीढ़ीदार आयताकार</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M16 8 H44 L52 16 V44 L44 52 H16 L8 44 V16 Z" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M8 16 L52 44 M52 16 L8 44 M30 8 V52" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">12</span><h4>Square Radiant</h4><small>कटे कोनों वाला चौकोर</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 52 C14 40 6 30 6 21 A11 11 0 0 1 30 15 A11 11 0 0 1 54 21 C54 30 46 40 30 52 Z" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M30 15 V52 M14 26 L30 34 L46 26" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">13</span><h4>Heart</h4><small>दिल आकार</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 Q44 24 53 50 Q30 56 7 50 Q16 24 30 6 Z" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M30 6 L30 52 M7 50 L30 36 L53 50" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">14</span><h4>Trillion</h4><small>तिकोना (उभरी भुजाएँ)</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 7 L54 50 H6 Z" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M30 22 L42 43 H18 Z" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">15</span><h4>Trilliant / Triangle</h4><small>तिकोना</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 7 L54 50 H6 Z" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M30 7 L30 50 M6 50 L42 29 M54 50 L18 29" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">16</span><h4>Trillion Brilliant</h4><small>चमकदार तिकोना</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M6 16 H54 L42 46 H18 Z" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M14 22 H46 L38 40 H22 Z" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">17</span><h4>Trapezoid</h4><small>समलंब आकार</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M22 6 A24 24 0 0 1 22 54 Z" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M22 18 A12 12 0 0 1 22 42" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">18</span><h4>Half Moon</h4><small>आधा चाँद</small></div><div class="shape"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="21" y="5" width="18" height="50" stroke="#b47712" stroke-width="1.8" fill="none" stroke-linejoin="round"/><rect x="25" y="11" width="10" height="38" stroke="#b47712" stroke-width=".9" fill="none" opacity=".75"/></svg><span class="n">19</span><h4>Baguette</h4><small>पतला आयताकार</small></div></div>
+    </div>
+  </section>
 
   <section class="live" id="live-gold">
     <div class="wrap">
@@ -424,7 +445,7 @@ footer a:hover{color:var(--gold-2)}
           <div id="diaFields" style="display:none">
             <div class="row2">
               <div><label>Stone Type</label><select id="dtype"></select></div>
-              <div><label>Shape</label><select id="shape"><option>Round</option><option>Princess</option><option>Oval</option><option>Cushion</option><option>Emerald</option><option>Pear</option><option>Marquise</option><option>Heart</option><option>Radiant</option><option>Asscher</option></select></div>
+              <div><label>Shape</label><select id="shape"><option>Round Brilliant</option><option>Oval</option><option>Elongated Cushion</option><option>Cushion</option><option>Princess</option><option>Pear</option><option>Marquise</option><option>Emerald</option><option>Asscher</option><option>Radiant</option><option>Elongated Emerald</option><option>Square Radiant</option><option>Heart</option><option>Trillion</option><option>Trilliant / Triangle</option><option>Trillion Brilliant</option><option>Trapezoid</option><option>Half Moon</option><option>Baguette</option></select></div>
             </div>
             <div class="row2">
               <div><label>Weight (carat)</label><input id="ct" type="number" min="0" step="0.01" value="0.50"></div>
@@ -542,12 +563,6 @@ footer a:hover{color:var(--gold-2)}
 
 <!-- ================= CONTACT ================= -->
 <div class="view" id="v-contact">
-  <section class="page-hero">
-    <div class="eyebrow">Contact</div>
-    <h1>Visit or message us</h1>
-    <p>We usually reply within an hour during shop timings.</p>
-    <div class="crumb">Home &nbsp;/&nbsp; Contact</div>
-  </section>
   <section class="block">
     <div class="wrap contact-grid">
       <div class="info-card">

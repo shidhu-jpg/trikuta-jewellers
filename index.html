@@ -218,27 +218,33 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 @media(max-width:900px){.team{grid-template-columns:1fr;gap:26px}.team-photo{max-width:300px;margin:0 auto}}
 
 
-/* live chart */
-.live{padding:64px 0;border-top:1px solid var(--line)}
-.chart-box{background:#fff;border:1px solid var(--line);padding:18px 22px;max-width:520px;margin:0 auto;min-height:120px}
-.chart-box .tradingview-widget-container{width:100%}
-.live .note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:12px}
-.live .pill{display:inline-flex;align-items:center;gap:6px}
-.live .dot{width:8px;height:8px;border-radius:50%;background:#2f9e5b;box-shadow:0 0 0 0 rgba(47,158,91,.6);animation:pulse 1.8s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,158,91,0)}100%{box-shadow:0 0 0 0 rgba(47,158,91,0)}}
-@media(max-width:900px){.chart-box{padding:12px 14px}}
-
-
-/* shapes */
-.shapes-sec{background:var(--paper);border-top:1px solid var(--line)}
-.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.shape{background:#fff;border:1px solid var(--line);padding:18px 10px 14px;text-align:center;transition:.25s}
-.shape:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 24px rgba(75,6,24,.08)}
-.shape svg{width:62px;height:62px;display:block;margin:0 auto 10px}
-.shape h4{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--ink);line-height:1.2}
-.shape small{display:block;font-size:.8rem;color:var(--muted);margin-top:3px}
-.shape .n{font-size:.68rem;letter-spacing:.14em;color:var(--gold);display:block;margin-bottom:4px}
-@media(max-width:600px){.shapes{grid-template-columns:repeat(3,1fr);gap:8px}.shape{padding:12px 4px 10px}.shape svg{width:46px;height:46px}.shape h4{font-size:.95rem}.shape small{font-size:.7rem}}
+/* customers & reviews */
+.cust-sec{background:var(--paper);border-top:1px solid var(--line)}
+.cust-strip{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;justify-content:center;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.cust{flex:0 0 150px;text-align:center;scroll-snap-align:center}
+.cust .ph{width:130px;height:130px;margin:0 auto 12px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--gold-2),var(--gold))}
+.cust img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;display:block;background:#eee}
+.cust b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--ink)}
+.cust span{font-size:.8rem;color:var(--muted)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:#fff;border:1px solid var(--line);padding:24px 22px;position:relative}
+.rev::before{content:"\201C";position:absolute;top:-6px;right:16px;font-family:'Cormorant Garamond',serif;font-size:4.5rem;color:var(--gold-soft);line-height:1}
+.rev .st{color:var(--gold-2);letter-spacing:2px;font-size:1.05rem;margin-bottom:10px}
+.rev p{color:#4a3437;font-size:.94rem;margin-bottom:14px}
+.rev b{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--ink)}
+.rev small{display:block;color:var(--muted);font-size:.75rem}
+.rev-empty{text-align:center;color:var(--muted);grid-column:1/-1}
+.rev-cta{text-align:center;margin-top:30px}
+.modal{position:fixed;inset:0;background:rgba(46,3,14,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.on{display:flex}
+.modal form{border:0;padding:0;background:none}
+.modal .box{background:#fff;max-width:440px;width:100%;padding:28px 24px;position:relative;max-height:92vh;overflow:auto}
+.modal h3{font-size:1.7rem;color:var(--ink);margin-bottom:4px}
+.modal .x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--muted)}
+.stars-in{display:flex;gap:6px;margin-bottom:16px}
+.stars-in button{background:none;border:0;font-size:2rem;color:#e3cfc6;cursor:pointer;padding:0;line-height:1}
+.stars-in button.on{color:var(--gold-2)}
+@media(max-width:900px){.reviews{grid-template-columns:1fr}.cust-strip{justify-content:flex-start;gap:16px}.cust{flex-basis:118px}.cust .ph{width:104px;height:104px}}
 
 /* calculator */
 .calc{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -406,21 +412,6 @@ footer a:hover{color:var(--gold-2)}
     </div>
   </section>
 
-  <section class="live" id="live-gold">
-    <div class="wrap">
-      <div class="head"><div class="eyebrow"><span class="pill"><span class="dot"></span>Live</span></div><h2>Live gold price</h2><p>24K gold price per gram in Indian Rupees, updating live.</p></div>
-      <div class="chart-box">
-        <div class="tradingview-widget-container">
-          <div class="tradingview-widget-container__widget"></div>
-          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
-{"symbol": "FX_IDC:XAUINRG", "width": "100%", "isTransparent": true, "colorTheme": "light", "locale": "in"}
-          </script>
-        </div>
-      </div>
-      <p class="note">International spot price (excludes import duty &amp; GST). Our shop rates are shown in the Price Calculator below. Chart by TradingView.</p>
-    </div>
-  </section>
-
   <section class="block calc" id="calculator">
     <div class="wrap">
       <div class="head"><div class="eyebrow">Price Calculator</div><h2>Estimate your jewellery price</h2><p>Choose the metal, enter weight and see a transparent breakup — metal value, making charges and GST.</p></div>
@@ -479,6 +470,37 @@ footer a:hover{color:var(--gold-2)}
       </div>
     </div>
   </section>
+
+  <section class="block cust-sec" id="customers" style="display:none">
+    <div class="wrap">
+      <div class="head"><div class="eyebrow">Our Happy Customers</div><h2>Trusted by families &amp; jewellers</h2></div>
+      <div class="cust-strip" id="custStrip"></div>
+    </div>
+  </section>
+
+  <section class="block" id="reviews">
+    <div class="wrap">
+      <div class="head"><div class="eyebrow">Customer Reviews</div><h2>What our customers say</h2></div>
+      <div class="reviews" id="revList"><p class="rev-empty">Be the first to review Trikuta Fine Jewels.</p></div>
+      <div class="rev-cta"><button class="btn btn-gold" id="openReview" type="button">Write a Review</button></div>
+    </div>
+  </section>
+
+  <div class="modal" id="revModal" role="dialog" aria-modal="true" aria-labelledby="revTitle">
+    <div class="box">
+      <button class="x" type="button" aria-label="Close" id="closeReview">&times;</button>
+      <h3 id="revTitle">Write a review</h3>
+      <p class="hint" style="font-size:.85rem;color:var(--muted);margin-bottom:16px">Your review is sent to us on WhatsApp and appears on the website after verification.</p>
+      <form id="revForm">
+        <label>Your Rating</label>
+        <div class="stars-in" id="starsIn"><button type="button" data-s="1">★</button><button type="button" data-s="2">★</button><button type="button" data-s="3">★</button><button type="button" data-s="4">★</button><button type="button" data-s="5">★</button></div>
+        <label>Your Name</label><input required name="name" maxlength="40" placeholder="Full name">
+        <label>Your Review</label><textarea required name="text" rows="4" maxlength="400" placeholder="How was your experience?"></textarea>
+        <button class="btn btn-gold" type="submit" style="width:100%">Send Review</button>
+        <div class="form-msg" id="revMsg"></div>
+      </form>
+    </div>
+  </div>
 
   <div class="band">
     <h2>Have a design in mind?</h2>
@@ -682,6 +704,31 @@ fetch('rates.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null
   if(d.updatedAt) RATES.date=new Date(d.updatedAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
   fillPurity();
 }).catch(()=>{});
+
+
+// ---- top customers & reviews (showcase.json, managed in admin) ----
+const escH=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('showcase.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+  if(!d) return;
+  const cs=d.customers||[], rv=d.reviews||[];
+  if(cs.length){ $('custStrip').innerHTML=cs.map(c=>`<div class="cust"><div class="ph"><img src="${escH(c.photo)}" alt="${escH(c.name)}" loading="lazy"></div><b>${escH(c.name)}</b><span>${escH(c.note||'')}</span></div>`).join(''); $('customers').style.display=''; }
+  if(rv.length){ $('revList').innerHTML=rv.map(r=>`<div class="rev"><div class="st">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p>${escH(r.text)}</p><b>${escH(r.name)}</b>${r.date?`<small>${new Date(r.date).toLocaleDateString('en-IN',{month:'short',year:'numeric'})}</small>`:''}</div>`).join(''); }
+}).catch(()=>{});
+let revStars=5;
+const paintStars=()=>document.querySelectorAll('#starsIn button').forEach(b=>b.classList.toggle('on',+b.dataset.s<=revStars));
+document.querySelectorAll('#starsIn button').forEach(b=>b.onclick=()=>{revStars=+b.dataset.s;paintStars();});
+paintStars();
+$('openReview').onclick=()=>{$('revModal').classList.add('on');};
+$('closeReview').onclick=()=>$('revModal').classList.remove('on');
+$('revModal').addEventListener('click',e=>{if(e.target.id==='revModal')$('revModal').classList.remove('on')});
+$('revForm').addEventListener('submit',e=>{
+  e.preventDefault(); const f=new FormData(e.target);
+  const text=`New website review for Trikuta Fine Jewels%0ARating: ${'★'.repeat(revStars)} (${revStars}/5)%0AName: ${encodeURIComponent(f.get('name'))}%0AReview: ${encodeURIComponent(f.get('text'))}`;
+  const url='https://wa.me/919711825830?text='+text, m=$('revMsg');
+  m.style.display='block';
+  m.innerHTML='Thank you! <a href="'+url+'" target="_blank" rel="noopener" style="color:#8a5a0a;text-decoration:underline">Tap here to send your review on WhatsApp</a>.';
+  try{ window.open(url,'_blank','noopener'); }catch(err){}
+});
 
 // ---- hash routing ----
 const views=['home','about','contact'];

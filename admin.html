@@ -41,6 +41,12 @@ input:focus{border-color:var(--gold)}
 .help ol{padding-left:20px;margin:8px 0}
 .check{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:.88rem;color:var(--muted)}
 .check input{width:auto}
+.list{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);background:var(--cream)}
+.item img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:0 0 48px}
+.item .t{flex:1;min-width:0;font-size:.9rem}.item .t b{display:block}.item .t span{color:var(--muted);font-size:.82rem;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item button{background:none;border:1px solid var(--err);color:var(--err);padding:6px 10px;cursor:pointer;font-family:inherit;font-size:.78rem}
+.item .mv{border-color:var(--line);color:var(--muted);padding:6px 8px}
 #app{display:none}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
 </style>
@@ -125,14 +131,44 @@ input:focus{border-color:var(--gold)}
       </div>
     </div>
 
+    <button class="btn full" id="save">Save &amp; Publish Rates</button>
+    <div class="msg" id="saveMsg"></div>
+
+    <h2 style="margin:34px 0 12px;font-size:1.7rem">Website Content</h2>
+
+    <div class="card">
+      <h2>Top Customers</h2>
+      <p class="sub">Name aur photo add karo — website par "Our Happy Customers" mein turant dikhega (1–2 min).</p>
+      <div class="grid2">
+        <div><label>Customer Name</label><input id="cName" type="text" maxlength="40" placeholder="e.g. Priya Sharma"></div>
+        <div><label>Caption (optional)</label><input id="cNote" type="text" maxlength="50" placeholder="e.g. Bridal set · Delhi"></div>
+      </div>
+      <label style="margin-top:12px">Photo</label>
+      <input id="cPhoto" type="file" accept="image/*" style="background:#fff">
+      <div class="row-actions"><button class="btn" id="cAdd">Add Customer</button></div>
+      <div class="msg" id="cMsg"></div>
+      <div class="list" id="cList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Customer Reviews</h2>
+      <p class="sub">Customers website se review WhatsApp par bhejte hain. Sahi reviews yahan add karo — website par dikhenge.</p>
+      <div class="grid2">
+        <div><label>Name</label><input id="rName" type="text" maxlength="40"></div>
+        <div><label>Rating</label><select id="rStars" style="width:100%;padding:12px;border:1px solid #e3cfc6;background:var(--cream);font-family:inherit;font-size:1rem"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option><option value="2">★★ (2)</option><option value="1">★ (1)</option></select></div>
+      </div>
+      <label style="margin-top:12px">Review</label>
+      <textarea id="rText" rows="3" maxlength="400" style="width:100%;padding:12px;border:1px solid #e3cfc6;background:var(--cream);font-family:inherit;font-size:1rem"></textarea>
+      <div class="row-actions"><button class="btn" id="rAdd">Add Review</button></div>
+      <div class="msg" id="rMsg"></div>
+      <div class="list" id="rList"></div>
+    </div>
+
     <details class="card" style="padding:16px 20px">
       <summary style="cursor:pointer;font-weight:500">Change admin password</summary>
       <div style="margin-top:14px"><label>New Password</label><input id="chPw" type="password" autocomplete="new-password">
       <button class="btn line" id="chBtn" style="margin-top:10px">Update Password</button><div class="msg" id="chMsg"></div></div>
     </details>
-
-    <button class="btn full" id="save">Save &amp; Publish Rates</button>
-    <div class="msg" id="saveMsg"></div>
   </div>
 
   <div class="card help" id="setup" style="display:none">
@@ -216,6 +252,7 @@ async function loadRates(){
 }
 async function enterApp(remember){
   await loadRates();
+  await loadShowcase();
   if(remember) store()?.setItem('tfj_key',token); else store()?.removeItem('tfj_key');
   show('app'); $('logout').style.display='inline-block';
 }
@@ -284,6 +321,84 @@ async function save(){
   }catch(e){ msg($('saveMsg'),'Save nahi hua: '+e.message,'err'); }
   $('save').disabled=false; $('save').textContent='Save & Publish Rates';
 }
+
+
+// ---- website content: top customers & reviews (showcase.json) ----
+const SC='showcase.json';
+let show_={customers:[],reviews:[]};
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadShowcase(){
+  const j=await gh(SC); show_=j?JSON.parse(b64dec(j.content)):{customers:[],reviews:[]};
+  show_.customers=show_.customers||[]; show_.reviews=show_.reviews||[]; renderLists();
+}
+function renderLists(){
+  $('cList').innerHTML=show_.customers.length?show_.customers.map((c,i)=>`<div class="item"><img src="${esc(c.photo)}?v=${c.id}" alt=""><div class="t"><b>${esc(c.name)}</b><span>${esc(c.note||'')}</span></div><button class="mv" data-up="${i}" title="Move up">↑</button><button data-cdel="${i}">Delete</button></div>`).join(''):'<p class="sub" style="margin:0">Abhi koi customer nahi.</p>';
+  $('rList').innerHTML=show_.reviews.length?show_.reviews.map((r,i)=>`<div class="item"><div class="t"><b>${'★'.repeat(r.stars)} ${esc(r.name)}</b><span>${esc(r.text)}</span></div><button data-rdel="${i}">Delete</button></div>`).join(''):'<p class="sub" style="margin:0">Abhi koi review nahi.</p>';
+}
+async function saveShowcase(message){
+  const cur=await gh(SC); const latest=cur?JSON.parse(b64dec(cur.content)):null;
+  await gh(SC,'PUT',{message,content:b64enc(JSON.stringify(show_,null,2)+'\n'),branch:BRANCH,...(cur?{sha:cur.sha}:{})});
+  return latest;
+}
+function resizeImage(file,size=480){
+  return new Promise((res,rej)=>{
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{const s=Math.min(img.width,img.height), c=document.createElement('canvas'); c.width=c.height=size;
+      c.getContext('2d').drawImage(img,(img.width-s)/2,Math.max(0,(img.height-s)/2-s*0.08),s,s,0,0,size,size);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',0.84).split(',')[1]);};
+    img.onerror=()=>rej(new Error('Photo nahi khul payi. JPG/PNG try karo.')); img.src=url;
+  });
+}
+async function addCustomer(){
+  const name=$('cName').value.trim(), note=$('cNote').value.trim(), f=$('cPhoto').files[0];
+  if(!name) return msg($('cMsg'),'Customer ka naam daalo.','err');
+  if(!f) return msg($('cMsg'),'Photo chuno.','err');
+  $('cAdd').disabled=true; $('cAdd').textContent='Uploading…';
+  try{
+    const b64=await resizeImage(f), id='c'+Date.now(), path=`images/customers/${id}.jpg`;
+    await gh(path,'PUT',{message:`Add customer photo: ${name}`,content:b64,branch:BRANCH});
+    await loadShowcase();
+    show_.customers.unshift({id,name,note,photo:path});
+    await saveShowcase(`Add top customer: ${name}`); renderLists();
+    $('cName').value=''; $('cNote').value=''; $('cPhoto').value='';
+    msg($('cMsg'),'✓ Customer add ho gaya. Website par 1–2 min mein dikhega.','ok');
+  }catch(e){ msg($('cMsg'),'Add nahi hua: '+e.message,'err'); }
+  $('cAdd').disabled=false; $('cAdd').textContent='Add Customer';
+}
+async function delCustomer(i){
+  const c=show_.customers[i]; if(!c||!confirmBox(`"${c.name}" ko hataana hai?`)) return;
+  try{
+    show_.customers.splice(i,1); await saveShowcase(`Remove top customer: ${c.name}`); renderLists();
+    const f=await gh(c.photo); if(f) await gh(c.photo,'DELETE',{message:`Remove customer photo: ${c.name}`,sha:f.sha,branch:BRANCH});
+    msg($('cMsg'),'✓ Hata diya.','ok');
+  }catch(e){ msg($('cMsg'),'Delete nahi hua: '+e.message,'err'); await loadShowcase(); }
+}
+async function moveUp(i){
+  if(i<1) return; const a=show_.customers; [a[i-1],a[i]]=[a[i],a[i-1]];
+  try{ await saveShowcase('Reorder top customers'); renderLists(); }catch(e){ msg($('cMsg'),e.message,'err'); }
+}
+async function addReview(){
+  const name=$('rName').value.trim(), text=$('rText').value.trim(), stars=+$('rStars').value;
+  if(!name||!text) return msg($('rMsg'),'Naam aur review dono daalo.','err');
+  $('rAdd').disabled=true;
+  try{
+    await loadShowcase();
+    show_.reviews.unshift({id:'r'+Date.now(),name,stars,text,date:new Date().toISOString().slice(0,10)});
+    await saveShowcase(`Add review: ${name} (${stars}★)`); renderLists();
+    $('rName').value=''; $('rText').value='';
+    msg($('rMsg'),'✓ Review add ho gaya. Website par 1–2 min mein dikhega.','ok');
+  }catch(e){ msg($('rMsg'),'Add nahi hua: '+e.message,'err'); }
+  $('rAdd').disabled=false;
+}
+async function delReview(i){
+  const r=show_.reviews[i]; if(!r||!confirmBox(`"${r.name}" ka review hataana hai?`)) return;
+  try{ show_.reviews.splice(i,1); await saveShowcase(`Remove review: ${r.name}`); renderLists(); msg($('rMsg'),'✓ Hata diya.','ok'); }
+  catch(e){ msg($('rMsg'),'Delete nahi hua: '+e.message,'err'); await loadShowcase(); }
+}
+function confirmBox(t){ try{ return window.confirm(t); }catch(e){ return true; } }
+$('cAdd').onclick=addCustomer; $('rAdd').onclick=addReview;
+$('cList').addEventListener('click',e=>{const d=e.target.dataset; if(d.cdel!==undefined) delCustomer(+d.cdel); if(d.up!==undefined) moveUp(+d.up);});
+$('rList').addEventListener('click',e=>{const d=e.target.dataset; if(d.rdel!==undefined) delReview(+d.rdel);});
 
 $('loginBtn').onclick=login;
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});

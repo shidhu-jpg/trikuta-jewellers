@@ -152,7 +152,7 @@ input:focus{border-color:var(--gold)}
 
     <div class="card">
       <h2>Customer Reviews</h2>
-      <p class="sub">Customers website se review WhatsApp par bhejte hain. Sahi reviews yahan add karo — website par dikhenge.</p>
+      <p class="sub">Customers website par khud review likhte hain — wo turant dikhte hain. Galat/spam review yahan se Delete karo. Chaho to khud bhi review add kar sakte ho.</p>
       <div class="grid2">
         <div><label>Name</label><input id="rName" type="text" maxlength="40"></div>
         <div><label>Rating</label><select id="rStars" style="width:100%;padding:12px;border:1px solid #e3cfc6;background:var(--cream);font-family:inherit;font-size:1rem"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option><option value="2">★★ (2)</option><option value="1">★ (1)</option></select></div>
@@ -162,6 +162,9 @@ input:focus{border-color:var(--gold)}
       <div class="row-actions"><button class="btn" id="rAdd">Add Review</button></div>
       <div class="msg" id="rMsg"></div>
       <div class="list" id="rList"></div>
+      <h3 style="font-size:1.15rem;margin:18px 0 0">Website par customers ke reviews</h3>
+      <div class="list" id="wList"><p class="sub" style="margin:0">Loading…</p></div>
+      <div class="msg" id="wMsg"></div>
     </div>
 
     <details class="card" style="padding:16px 20px">
@@ -253,6 +256,7 @@ async function loadRates(){
 async function enterApp(remember){
   await loadRates();
   await loadShowcase();
+  loadWebReviews();
   if(remember) store()?.setItem('tfj_key',token); else store()?.removeItem('tfj_key');
   show('app'); $('logout').style.display='inline-block';
 }
@@ -262,6 +266,7 @@ async function login(){
   $('loginBtn').disabled=true; $('loginBtn').textContent='Checking…';
   try{
     try{ token=await decryptToken(pw,cfg); }catch(e){ throw new Error('Password galat hai.'); }
+    try{ store()?.setItem('tfj_ak',await sha256Hex('trikuta-admin:'+pw)); }catch(e){}
     await enterApp($('remember').checked);
   }catch(e){ msg($('loginMsg'),e.message,'err'); }
   $('loginBtn').disabled=false; $('loginBtn').textContent='Login';
@@ -400,11 +405,38 @@ $('cAdd').onclick=addCustomer; $('rAdd').onclick=addReview;
 $('cList').addEventListener('click',e=>{const d=e.target.dataset; if(d.cdel!==undefined) delCustomer(+d.cdel); if(d.up!==undefined) moveUp(+d.up);});
 $('rList').addEventListener('click',e=>{const d=e.target.dataset; if(d.rdel!==undefined) delReview(+d.rdel);});
 
+
+// ---- customer-posted reviews (Google Sheet via Apps Script) ----
+const REV_API='__REV_API__';
+const sha256Hex=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+let webRev=[];
+async function loadWebReviews(){
+  try{ const r=await fetch(REV_API); webRev=r.ok?await r.json():[]; }catch(e){ webRev=[]; }
+  $('wList').innerHTML=webRev.length?webRev.map((r,i)=>`<div class="item"><div class="t"><b>${'★'.repeat(r.stars)} ${esc(r.name)} <small style="color:var(--muted);font-weight:400">· ${esc(r.date)}</small></b><span>${esc(r.text)}</span></div><button data-wdel="${i}">Delete</button></div>`).join(''):'<p class="sub" style="margin:0">Abhi website par koi customer review nahi.</p>';
+}
+async function adminKey(){
+  let k=store()?.getItem('tfj_ak'); if(k) return k;
+  const pw=window.prompt('Review delete karne ke liye admin password daalo:'); if(!pw) return null;
+  k=await sha256Hex('trikuta-admin:'+pw); store()?.setItem('tfj_ak',k); return k;
+}
+async function delWebReview(i){
+  const r=webRev[i]; if(!r||!confirmBox(`"${r.name}" ka review website se hataana hai?`)) return;
+  const k=await adminKey(); if(!k) return;
+  try{
+    const res=await fetch(REV_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'delete',id:r.id,key:k})});
+    const j=await res.json().catch(()=>({}));
+    if(j.status===401) store()?.removeItem('tfj_ak');
+    if(!res.ok||j.error||!j.ok) throw new Error(j.error||('Error '+res.status));
+    msg($('wMsg'),'✓ Review hata diya.','ok'); loadWebReviews();
+  }catch(e){ msg($('wMsg'),'Delete nahi hua: '+e.message,'err'); }
+}
+$('wList').addEventListener('click',e=>{const d=e.target.dataset; if(d.wdel!==undefined) delWebReview(+d.wdel);});
+
 $('loginBtn').onclick=login;
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 $('setupBtn').onclick=setup;
 $('chBtn').onclick=changePw;
-$('logout').onclick=()=>{store()?.removeItem('tfj_key');location.reload()};
+$('logout').onclick=()=>{store()?.removeItem('tfj_key');store()?.removeItem('tfj_ak');location.reload()};
 $('save').onclick=save;
 $('autoGold').onclick=()=>{const g=+$('g24').value;if(!g)return msg($('saveMsg'),'Pehle 24K ka rate daalo.','err');[['g22',.916],['g20',.833],['g18',.75],['g14',.585],['g9',.375]].forEach(([id,f])=>$(id).value=Math.round(g*f));refreshHints()};
 document.querySelectorAll('input[type=number]').forEach(i=>i.addEventListener('input',refreshHints));

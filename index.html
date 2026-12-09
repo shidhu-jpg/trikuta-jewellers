@@ -490,13 +490,14 @@ footer a:hover{color:var(--gold-2)}
     <div class="box">
       <button class="x" type="button" aria-label="Close" id="closeReview">&times;</button>
       <h3 id="revTitle">Write a review</h3>
-      <p class="hint" style="font-size:.85rem;color:var(--muted);margin-bottom:16px">Your review is sent to us on WhatsApp and appears on the website after verification.</p>
+      <p class="hint" style="font-size:.85rem;color:var(--muted);margin-bottom:16px">Your review will appear on our website for other customers to see.</p>
       <form id="revForm">
         <label>Your Rating</label>
         <div class="stars-in" id="starsIn"><button type="button" data-s="1">★</button><button type="button" data-s="2">★</button><button type="button" data-s="3">★</button><button type="button" data-s="4">★</button><button type="button" data-s="5">★</button></div>
-        <label>Your Name</label><input required name="name" maxlength="40" placeholder="Full name">
-        <label>Your Review</label><textarea required name="text" rows="4" maxlength="400" placeholder="How was your experience?"></textarea>
-        <button class="btn btn-gold" type="submit" style="width:100%">Send Review</button>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+        <label>Your Name</label><input required name="name" minlength="2" maxlength="40" placeholder="Full name">
+        <label>Your Review</label><textarea required name="text" rows="4" minlength="5" maxlength="400" placeholder="How was your experience?"></textarea>
+        <button class="btn btn-gold" type="submit" style="width:100%" id="revSubmit">Post Review</button>
         <div class="form-msg" id="revMsg"></div>
       </form>
     </div>
@@ -706,28 +707,44 @@ fetch('rates.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null
 }).catch(()=>{});
 
 
-// ---- top customers & reviews (showcase.json, managed in admin) ----
+// ---- top customers & reviews ----
+// customers + admin-added reviews: showcase.json (admin panel); customer-posted reviews: Google Sheet via Apps Script
+const REV_API='__REV_API__';
 const escH=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let adminReviews=[], webReviews=[];
+function renderReviews(){
+  const all=[...webReviews,...adminReviews].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  if(!all.length){ $('revList').innerHTML='<p class="rev-empty">Be the first to review Trikuta Fine Jewels.</p>'; return; }
+  $('revList').innerHTML=all.map(r=>`<div class="rev"><div class="st">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p>${escH(r.text)}</p><b>${escH(r.name)}</b>${r.date?`<small>${new Date(r.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</small>`:''}</div>`).join('');
+}
 fetch('showcase.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
   if(!d) return;
-  const cs=d.customers||[], rv=d.reviews||[];
+  const cs=d.customers||[];
   if(cs.length){ $('custStrip').innerHTML=cs.map(c=>`<div class="cust"><div class="ph"><img src="${escH(c.photo)}" alt="${escH(c.name)}" loading="lazy"></div><b>${escH(c.name)}</b><span>${escH(c.note||'')}</span></div>`).join(''); $('customers').style.display=''; }
-  if(rv.length){ $('revList').innerHTML=rv.map(r=>`<div class="rev"><div class="st">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p>${escH(r.text)}</p><b>${escH(r.name)}</b>${r.date?`<small>${new Date(r.date).toLocaleDateString('en-IN',{month:'short',year:'numeric'})}</small>`:''}</div>`).join(''); }
+  adminReviews=d.reviews||[]; renderReviews();
 }).catch(()=>{});
+fetch(REV_API).then(r=>r.ok?r.json():[]).then(l=>{ webReviews=Array.isArray(l)?l:[]; renderReviews(); }).catch(()=>{});
+
 let revStars=5;
 const paintStars=()=>document.querySelectorAll('#starsIn button').forEach(b=>b.classList.toggle('on',+b.dataset.s<=revStars));
 document.querySelectorAll('#starsIn button').forEach(b=>b.onclick=()=>{revStars=+b.dataset.s;paintStars();});
 paintStars();
-$('openReview').onclick=()=>{$('revModal').classList.add('on');};
+$('openReview').onclick=()=>{$('revMsg').style.display='none';$('revModal').classList.add('on');};
 $('closeReview').onclick=()=>$('revModal').classList.remove('on');
 $('revModal').addEventListener('click',e=>{if(e.target.id==='revModal')$('revModal').classList.remove('on')});
-$('revForm').addEventListener('submit',e=>{
-  e.preventDefault(); const f=new FormData(e.target);
-  const text=`New website review for Trikuta Fine Jewels%0ARating: ${'★'.repeat(revStars)} (${revStars}/5)%0AName: ${encodeURIComponent(f.get('name'))}%0AReview: ${encodeURIComponent(f.get('text'))}`;
-  const url='https://wa.me/919711825830?text='+text, m=$('revMsg');
-  m.style.display='block';
-  m.innerHTML='Thank you! <a href="'+url+'" target="_blank" rel="noopener" style="color:#8a5a0a;text-decoration:underline">Tap here to send your review on WhatsApp</a>.';
-  try{ window.open(url,'_blank','noopener'); }catch(err){}
+$('revForm').addEventListener('submit',async e=>{
+  e.preventDefault(); const f=new FormData(e.target), m=$('revMsg'), btn=$('revSubmit');
+  btn.disabled=true; btn.textContent='Posting…';
+  try{
+    const r=await fetch(REV_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:f.get('name'),text:f.get('text'),stars:revStars,website:f.get('website')})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.error||!j.ok) throw new Error(j.error||'Could not post review. Please try again.');
+    if(j.review){ webReviews.unshift(j.review); renderReviews(); }
+    e.target.reset(); revStars=5; paintStars();
+    m.style.display='block'; m.textContent='Thank you! Your review is now live on our website.';
+    setTimeout(()=>{ $('revModal').classList.remove('on'); $('reviews').scrollIntoView({behavior:'smooth'}); },1400);
+  }catch(err){ m.style.display='block'; m.textContent=err.message; }
+  btn.disabled=false; btn.textContent='Post Review';
 });
 
 // ---- hash routing ----

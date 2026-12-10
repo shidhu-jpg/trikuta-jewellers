@@ -218,6 +218,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 @media(max-width:900px){.team{grid-template-columns:1fr;gap:26px}.team-photo{max-width:300px;margin:0 auto}}
 
 
+/* shapes */
+.shapes-sec{background:var(--paper);border-top:1px solid var(--line)}
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.shape{background:#fff;border:1px solid var(--line);padding:18px 10px 14px;text-align:center;transition:.25s}
+.shape:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 24px rgba(75,6,24,.08)}
+.shape svg{width:62px;height:62px;display:block;margin:0 auto 10px}
+.shape h4{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--ink);line-height:1.2}
+.shape small{display:block;font-size:.8rem;color:var(--muted);margin-top:3px}
+.shape .n{font-size:.68rem;letter-spacing:.14em;color:var(--gold);display:block;margin-bottom:4px}
+@media(max-width:600px){.shapes{grid-template-columns:repeat(3,1fr);gap:8px}.shape{padding:12px 4px 10px}.shape svg{width:46px;height:46px}.shape h4{font-size:.95rem}.shape small{font-size:.7rem}}
+
 /* customers & reviews */
 .cust-sec{background:var(--paper);border-top:1px solid var(--line)}
 .cust-strip{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;justify-content:center;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
